@@ -100,6 +100,10 @@ COPY --chown=steam entry-no-console.sh /home/steam/entry.sh
 
 FROM version-${CONSOLE}
 
+# Copy server configuration files
+COPY --chown=steam server_privilege.sprv ${SERVERCONFIGDIR}/
+COPY --chown=steam server_config.scnf ${SERVERCONFIGDIR}/
+
 EXPOSE 30100/udp
 
 ENTRYPOINT [ "./entry.sh" ]

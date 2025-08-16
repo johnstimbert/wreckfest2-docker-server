@@ -1,0 +1,32 @@
+services:  
+  sftp:
+    image: drakkan/sftpgo:latest
+    container_name: sftp
+    environment:
+        - TZ=America/New_York
+        - SFTPGO_GRACE_TIME=120
+    volumes:
+        - shared-sftp:/srv/sftpgo
+        - sftp-config-store:/var/lib/sftpgo
+    ports:
+        - 30100:30100
+    networks:
+      - sftp
+
+volumes:
+  shared-sftp:
+    driver_opts:
+      type: cifs
+      o: uid=1000,gid=1000,vers=3.0
+      device: //192.168.1.46/Sftp
+  
+  sftp-config-store:    
+    driver: local
+    driver_opts:
+      type: 'none'
+      o: 'bind'
+      device: './sftpconfig'
+      
+networks:
+  wreckfest:
+    driver: bridge
